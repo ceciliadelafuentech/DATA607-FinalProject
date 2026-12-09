@@ -38,7 +38,11 @@ library(tigris)
 library(sf)
 ```
 
-### Census data retrieval (optional)
+### Data collection and preparation (original workflow)
+
+The following code shows the original data retrieval and preparation process used for this analysis. It is included for transparency and documentation purposes; it is not required to reproduce the analysis because prepared datasets are provided in the repository.
+
+#### Census data retrieval
 
 ```{r}
 #| eval: false
@@ -74,7 +78,7 @@ nyc_acs <- get_acs(
 write_csv(nyc_acs, "nyc_acs_2024.csv")
 ```
 
-### NYSERDA data import (optional)
+#### NYSERDA data import
 
 ```{r}
 #| eval: false
@@ -105,12 +109,12 @@ nyc_solar <- nyserda_raw %>%
 write_csv(nyc_solar, "nyc_solar_2026.csv")
 ```
 
-### Load datasets
+### Load prepared datasets (reproducible workflow)
 
 ```{r}
 # These prepared CSV files allow analysis to be reproduced without requiring API access or downloading the original NYSERDA dataset.
-nyc_acs <- read_csv("nyc_acs_2024.csv")
-nyc_solar <- read_csv("nyc_solar_2026.csv")
+nyc_acs <- read_csv("https://raw.githubusercontent.com/ceciliadelafuentech/DATA607-FinalProject/refs/heads/main/nyc_acs_2024.csv")
+nyc_solar <- read_csv("https://raw.githubusercontent.com/ceciliadelafuentech/DATA607-FinalProject/refs/heads/main/nyc_solar_2026.csv")
 ```
 
 ### Data transformation

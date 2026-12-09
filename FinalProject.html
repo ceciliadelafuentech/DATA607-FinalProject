@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Cecilia De La Fuente Chavez">
-<meta name="dcterms.date" content="2026-11-26">
+<meta name="dcterms.date" content="2026-12-08">
 
 <title>Final Project</title>
 <style>
@@ -2217,9 +2217,8 @@ vertical-align: -.125em;
   <li><a href="#code-base-deliverable" id="toc-code-base-deliverable" class="nav-link" data-scroll-target="#code-base-deliverable">Code Base Deliverable</a>
   <ul class="collapse">
   <li><a href="#load-libraries" id="toc-load-libraries" class="nav-link" data-scroll-target="#load-libraries">Load libraries</a></li>
-  <li><a href="#census-data-retrieval-optional" id="toc-census-data-retrieval-optional" class="nav-link" data-scroll-target="#census-data-retrieval-optional">Census data retrieval (optional)</a></li>
-  <li><a href="#nyserda-data-import-optional" id="toc-nyserda-data-import-optional" class="nav-link" data-scroll-target="#nyserda-data-import-optional">NYSERDA data import (optional)</a></li>
-  <li><a href="#load-datasets" id="toc-load-datasets" class="nav-link" data-scroll-target="#load-datasets">Load datasets</a></li>
+  <li><a href="#data-collection-and-preparation-original-workflow" id="toc-data-collection-and-preparation-original-workflow" class="nav-link" data-scroll-target="#data-collection-and-preparation-original-workflow">Data collection and preparation (original workflow)</a></li>
+  <li><a href="#load-prepared-datasets-reproducible-workflow" id="toc-load-prepared-datasets-reproducible-workflow" class="nav-link" data-scroll-target="#load-prepared-datasets-reproducible-workflow">Load prepared datasets (reproducible workflow)</a></li>
   <li><a href="#data-transformation" id="toc-data-transformation" class="nav-link" data-scroll-target="#data-transformation">Data transformation</a></li>
   <li><a href="#create-analysis-variables" id="toc-create-analysis-variables" class="nav-link" data-scroll-target="#create-analysis-variables">Create Analysis Variables</a></li>
   <li><a href="#exploratory-data-analysis" id="toc-exploratory-data-analysis" class="nav-link" data-scroll-target="#exploratory-data-analysis">Exploratory Data Analysis</a></li>
@@ -2263,7 +2262,7 @@ vertical-align: -.125em;
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 26, 2026</p>
+      <p class="date">December 8, 2026</p>
     </div>
   </div>
   
@@ -2332,8 +2331,11 @@ in your R script or .Rprofile.</code></pre>
 </div>
 </div>
 </section>
-<section id="census-data-retrieval-optional" class="level3">
-<h3 class="anchored" data-anchor-id="census-data-retrieval-optional">Census data retrieval (optional)</h3>
+<section id="data-collection-and-preparation-original-workflow" class="level3">
+<h3 class="anchored" data-anchor-id="data-collection-and-preparation-original-workflow">Data collection and preparation (original workflow)</h3>
+<p>The following code shows the original data retrieval and preparation process used for this analysis. It is included for transparency and documentation purposes; it is not required to reproduce the analysis because prepared datasets are provided in the repository.</p>
+<section id="census-data-retrieval" class="level4">
+<h4 class="anchored" data-anchor-id="census-data-retrieval">Census data retrieval</h4>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load the 2024 ACS 5-year reference table, which provides variable names for identifying the estimates needed for the analysis.</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>acs_variables <span class="ot">&lt;-</span> <span class="fu">load_variables</span>(<span class="dv">2024</span>, <span class="st">&quot;acs5&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2363,8 +2365,8 @@ in your R script or .Rprofile.</code></pre>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(nyc_acs, <span class="st">&quot;nyc_acs_2024.csv&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="nyserda-data-import-optional" class="level3">
-<h3 class="anchored" data-anchor-id="nyserda-data-import-optional">NYSERDA data import (optional)</h3>
+<section id="nyserda-data-import" class="level4">
+<h4 class="anchored" data-anchor-id="nyserda-data-import">NYSERDA data import</h4>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load NYSERDA solar project dataset from local CSV file because file size exceeds GitHub&#39;s limits.</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>nyserda_raw <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(</span>
@@ -2389,11 +2391,12 @@ in your R script or .Rprofile.</code></pre>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(nyc_solar, <span class="st">&quot;nyc_solar_2026.csv&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="load-datasets" class="level3">
-<h3 class="anchored" data-anchor-id="load-datasets">Load datasets</h3>
+</section>
+<section id="load-prepared-datasets-reproducible-workflow" class="level3">
+<h3 class="anchored" data-anchor-id="load-prepared-datasets-reproducible-workflow">Load prepared datasets (reproducible workflow)</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># These prepared CSV files allow analysis to be reproduced without requiring API access or downloading the original NYSERDA dataset.</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>nyc_acs <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;nyc_acs_2024.csv&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>nyc_acs <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;https://raw.githubusercontent.com/ceciliadelafuentech/DATA607-FinalProject/refs/heads/main/nyc_acs_2024.csv&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Rows: 2327 Columns: 16
 ── Column specification ────────────────────────────────────────────────────────
@@ -2404,7 +2407,7 @@ dbl (15): GEOID, total_occupiedE, total_occupiedM, owner_occupiedE, owner_oc...
 ℹ Use `spec()` to retrieve the full column specification for this data.
 ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>nyc_solar <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;nyc_solar_2026.csv&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>nyc_solar <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;https://raw.githubusercontent.com/ceciliadelafuentech/DATA607-FinalProject/refs/heads/main/nyc_solar_2026.csv&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Rows: 56670 Columns: 50
 ── Column specification ────────────────────────────────────────────────────────
