@@ -29,6 +29,8 @@ The housing categories used in this analysis distinguish between one unit detach
 ### Load libraries
 
 ```{r}
+# Install required packages if needed:
+# install.packages(c("tidyverse", "tidycensus", "tigris", "sf"))
 library(tidyverse)
 # Retrieves American Community Survey (ACS) data from the Census API.
 library(tidycensus)
